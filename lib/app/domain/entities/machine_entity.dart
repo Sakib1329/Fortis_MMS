@@ -95,10 +95,12 @@ class MachineInfoData {
   final String err;
   final List<MachineEntity> machines;
   final Map<String, List<MachineFilterOption>> filterOptions;
+  final int totalRecords;
 
   MachineInfoData({
     required this.err,
     required this.machines,
     required this.filterOptions,
+    this.totalRecords = 0,
   });
 }

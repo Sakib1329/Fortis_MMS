@@ -33,7 +33,7 @@ class HomeController extends BaseController {
     final response = await runAsync(
       () => _useCase.execute(
         pageNo: 1,
-        pageSize: 1000,
+        pageSize: 10000,
         userID: userID,
         searchField: '',
         searchVal: '',
@@ -44,12 +44,16 @@ class HomeController extends BaseController {
     );
 
     if (response != null) {
+      // Use the API-provided TotalRecords for an accurate count
+      totalMachines.value = response.totalRecords > 0
+          ? response.totalRecords
+          : response.machines.length;
+
       // Move heavy date-parsing computation off the main thread
       final stats = await compute(
         _computeStats,
         response.machines,
       );
-      totalMachines.value = stats.total;
       activeMachines.value = stats.active;
       upcomingServicing.value = stats.servicing;
       upcomingLubricant.value = stats.lubricant;

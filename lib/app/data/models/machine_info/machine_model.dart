@@ -165,6 +165,7 @@ class MachineInfoResponse extends MachineInfoData {
     required super.err,
     required super.machines,
     required super.filterOptions,
+    super.totalRecords,
   });
 
   factory MachineInfoResponse.fromJson(Map<String, dynamic> json) {
@@ -176,6 +177,11 @@ class MachineInfoResponse extends MachineInfoData {
     final machines = (json['Table1'] as List<dynamic>? ?? [])
         .map((e) => MachineModel.fromJson(e as Map<String, dynamic>))
         .toList();
+
+    // TotalRecords is returned on every row by the API — read it from the first
+    final int totalRecords = machines.isNotEmpty
+        ? machines.first.totalRecords
+        : 0;
 
     final filterOptions = <String, List<MachineFilterOptionModel>>{};
     
@@ -203,6 +209,7 @@ class MachineInfoResponse extends MachineInfoData {
       err: err,
       machines: machines,
       filterOptions: filterOptions,
+      totalRecords: totalRecords,
     );
   }
 }

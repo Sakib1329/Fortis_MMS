@@ -10,7 +10,7 @@ import 'app/core/services/crashlytics_service.dart';
 
 Future<void> main() async {
   FlavorConfig.init(Flavor.production);
-  AppConfig.init(environment: Environment.production);
+  AppConfig.init(environment: Environment.development);
 
   await CrashlyticsService.initFlutterErrorHandling(() async {
     WidgetsFlutterBinding.ensureInitialized();

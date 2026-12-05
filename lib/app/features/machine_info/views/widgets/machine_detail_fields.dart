@@ -45,7 +45,7 @@ class MachineDetailFields {
         DetailField(Icons.texture_rounded, const Color(0xFF4CAF50),
             'Stitch Type', machine.stitchTypeName),
       DetailField(Icons.location_on_rounded, Colors.red,
-          'Location', locationStr),
+          'Machine Location', locationStr),
       DetailField(
         Icons.print_rounded,
         machine.printedStatusName.toLowerCase() == 'printed'

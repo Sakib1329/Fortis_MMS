@@ -1,4 +1,3 @@
-import 'package:flutter/foundation.dart';
 import '../../config/app_config.dart';
 
 enum LogLevel { debug, info, warning, error }
@@ -7,7 +6,7 @@ class AppLogger {
   AppLogger._();
 
   static bool get _canLog =>
-      AppConfig.instance.enableLogging || kDebugMode;
+      AppConfig.instance.enableLogging;
 
   static void debug(String message) =>
       _log(LogLevel.debug, message);

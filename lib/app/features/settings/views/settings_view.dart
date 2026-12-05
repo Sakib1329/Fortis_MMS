@@ -104,7 +104,6 @@ class _DeleteAccountTile extends StatelessWidget {
     return Container(
       margin: EdgeInsets.only(bottom: 12.h),
       decoration: BoxDecoration(
-        color: Theme.of(context).cardColor,
         borderRadius: BorderRadius.circular(16.r),
         boxShadow: [
           BoxShadow(
@@ -117,30 +116,34 @@ class _DeleteAccountTile extends StatelessWidget {
           color: Colors.red.withValues(alpha: 0.2),
         ),
       ),
-      child: ListTile(
-        contentPadding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 4.h),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16.r)),
-        leading: Container(
-          padding: EdgeInsets.all(10.r),
-          decoration: BoxDecoration(
-            color: Colors.red.withValues(alpha: 0.1),
-            borderRadius: BorderRadius.circular(12.r),
+      child: Material(
+        color: Theme.of(context).cardColor,
+        borderRadius: BorderRadius.circular(16.r),
+        child: ListTile(
+          contentPadding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 4.h),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16.r)),
+          leading: Container(
+            padding: EdgeInsets.all(10.r),
+            decoration: BoxDecoration(
+              color: Colors.red.withValues(alpha: 0.1),
+              borderRadius: BorderRadius.circular(12.r),
+            ),
+            child: Icon(Icons.delete_outline_rounded, color: Colors.red, size: 22.sp),
           ),
-          child: Icon(Icons.delete_outline_rounded, color: Colors.red, size: 22.sp),
-        ),
-        title: Text(
-          'Delete Account',
-          style: AppTextStyles.semiBold.copyWith(
-            color: Colors.red,
-            fontSize: 15.sp,
+          title: Text(
+            'Delete Account',
+            style: AppTextStyles.semiBold.copyWith(
+              color: Colors.red,
+              fontSize: 15.sp,
+            ),
           ),
+          trailing: Icon(
+            Icons.chevron_right_rounded,
+            color: Colors.red.withValues(alpha: 0.5),
+            size: 24.sp,
+          ),
+          onTap: onTap,
         ),
-        trailing: Icon(
-          Icons.chevron_right_rounded,
-          color: Colors.red.withValues(alpha: 0.5),
-          size: 24.sp,
-        ),
-        onTap: onTap,
       ),
     );
   }

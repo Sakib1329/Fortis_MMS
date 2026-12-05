@@ -14,6 +14,11 @@ abstract class MachineInfoRemoteDatasource {
     String spName = 'spMachineInformation',
     CancelToken? cancelToken,
   });
+
+  Future<Map<String, Object?>> getMachineDetail({
+    required int machineId,
+    required String userID,
+  });
 }
 
 class MachineInfoRemoteDatasourceImpl
@@ -50,5 +55,26 @@ class MachineInfoRemoteDatasourceImpl
       cancelToken: cancelToken,
     );
     return response.data ?? {};
+  }
+
+  @override
+  Future<Map<String, Object?>> getMachineDetail({
+    required int machineId,
+    required String userID,
+  }) async {
+    final formMap = <String, dynamic>{
+      'spName': 'spMachineAllocation',
+      'section': 'GetDetail',
+      'master.MachineID': machineId.toString(),
+      'master.MenuID': '260002',
+      'master.UserID': userID,
+      'master.UserDevice': 'Mobile App',
+    };
+
+    final response = await _apiClient.upload<Map<String, Object?>>(
+      ApiEndpoints.crudSubmit,
+      FormData.fromMap(formMap),
+    );
+    return Map<String, Object?>.from(response.data ?? {});
   }
 }

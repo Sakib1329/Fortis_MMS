@@ -26,7 +26,6 @@ class SettingsTile extends StatelessWidget {
     return Container(
       margin: EdgeInsets.only(bottom: 12.h),
       decoration: BoxDecoration(
-        color: Theme.of(context).cardColor,
         borderRadius: BorderRadius.circular(16.r),
         boxShadow: [
           BoxShadow(
@@ -39,9 +38,12 @@ class SettingsTile extends StatelessWidget {
           color: isDark ? Colors.white10 : Colors.grey.withValues(alpha: 0.1),
         ),
       ),
-      child: ListTile(
-        contentPadding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 4.h),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16.r)),
+      child: Material(
+        color: Theme.of(context).cardColor,
+        borderRadius: BorderRadius.circular(16.r),
+        child: ListTile(
+          contentPadding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 4.h),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16.r)),
         leading: Container(
           padding: EdgeInsets.all(10.r),
           decoration: BoxDecoration(
@@ -65,7 +67,8 @@ class SettingsTile extends StatelessWidget {
             ),
         onTap: onTap,
       ),
-    );
+    ),
+  );
   }
 }
 

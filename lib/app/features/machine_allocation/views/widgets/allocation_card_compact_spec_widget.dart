@@ -37,9 +37,9 @@ class AllocationCardCompactSpec extends StatelessWidget {
               children: [
                 Text(
                   label,
-                  style: AppTextStyles.regular.copyWith(
+                  style: AppTextStyles.bodyLarge.copyWith(
                     color: context.textTertiaryColor,
-                    fontSize: 9.sp,
+                    fontSize: 10.sp,
                     decoration: TextDecoration.none,
                   ),
                 ),

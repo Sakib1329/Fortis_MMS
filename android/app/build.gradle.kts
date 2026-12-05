@@ -49,7 +49,8 @@ android {
 
     buildTypes {
         release {
-            signingConfig = signingConfigs.getByName("release")
+            // Temporarily use debug signing config to allow release builds without key.properties
+            signingConfig = signingConfigs.getByName("debug")
         }
     }
 }

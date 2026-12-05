@@ -134,6 +134,10 @@ class _CardBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final location = machine.originalLocationName.trim().isNotEmpty
+        ? machine.originalLocationName
+        : '---';
+
     return Container(
       decoration: BoxDecoration(
         color: context.surfaceColor,
@@ -165,27 +169,41 @@ class _CardBody extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                // ── Header: code + name + history button ──────────
                 _headerRow(context),
-                SizedBox(height: 10.h),
-                _infoRow(
-                  context,
-                  Icons.qr_code_rounded,
-                  machine.machineSerialId,
+
+                SizedBox(height: 12.h),
+                Divider(
+                  height: 1,
+                  thickness: 1,
+                  color: context.borderColor.withValues(alpha: 0.2),
                 ),
-                SizedBox(height: 6.h),
-                _infoRow(
+                SizedBox(height: 10.h),
+
+                // ── Labeled metadata rows ─────────────────────────
+                _labeledRow(
                   context,
-                  Icons.location_on_rounded,
-                  machine.originalLocationName.isNotEmpty
-                      ? machine.originalLocationName
-                      : 'Not allocated',
+                  icon: Icons.qr_code_rounded,
+                  iconColor: AppColors.primary,
+                  label: 'Serial ID',
+                  value: machine.machineSerialId,
+                ),
+                SizedBox(height: 8.h),
+                _labeledRow(
+                  context,
+                  icon: Icons.location_on_rounded,
+                  iconColor: Colors.redAccent,
+                  label: 'Allocated Location',
+                  value: location,
                 ),
                 if (machine.allocatedBy.isNotEmpty) ...[
-                  SizedBox(height: 6.h),
-                  _infoRow(
+                  SizedBox(height: 8.h),
+                  _labeledRow(
                     context,
-                    Icons.person_outline_rounded,
-                    machine.allocatedBy,
+                    icon: Icons.person_outline_rounded,
+                    iconColor: Colors.teal,
+                    label: 'Allocated By',
+                    value: machine.allocatedBy,
                   ),
                 ],
               ],
@@ -198,7 +216,7 @@ class _CardBody extends StatelessWidget {
 
   Widget _headerRow(BuildContext context) {
     return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         Expanded(
           child: Column(
@@ -225,21 +243,35 @@ class _CardBody extends StatelessWidget {
           ),
         ),
         SizedBox(width: 8.w),
+        // History button with label
         GestureDetector(
           onTap: onViewHistory,
           child: Container(
-            padding: EdgeInsets.all(7.r),
+            padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 6.h),
             decoration: BoxDecoration(
               color: AppColors.primary.withValues(alpha: 0.08),
-              shape: BoxShape.circle,
+              borderRadius: BorderRadius.circular(20.r),
               border: Border.all(
                 color: AppColors.primary.withValues(alpha: 0.25),
               ),
             ),
-            child: Icon(
-              Icons.visibility_rounded,
-              size: 16.sp,
-              color: AppColors.primary,
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(
+                  Icons.history_rounded,
+                  size: 14.sp,
+                  color: AppColors.primary,
+                ),
+                SizedBox(width: 4.w),
+                Text(
+                  'History',
+                  style: AppTextStyles.semiBold.copyWith(
+                    color: AppColors.primary,
+                    fontSize: 11.sp,
+                  ),
+                ),
+              ],
             ),
           ),
         ),
@@ -247,20 +279,52 @@ class _CardBody extends StatelessWidget {
     );
   }
 
-  Widget _infoRow(BuildContext context, IconData icon, String text) {
+  /// A row with a coloured icon, a muted label, and a bold value.
+  Widget _labeledRow(
+    BuildContext context, {
+    required IconData icon,
+    required Color iconColor,
+    required String label,
+    required String value,
+  }) {
     return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Icon(icon, size: 13.sp, color: context.textTertiaryColor),
-        SizedBox(width: 4.w),
+        // Icon badge
+        Container(
+          width: 28.w,
+          height: 28.w,
+          decoration: BoxDecoration(
+            color: iconColor.withValues(alpha: 0.10),
+            borderRadius: BorderRadius.circular(8.r),
+          ),
+          child: Icon(icon, size: 14.sp, color: iconColor),
+        ),
+        SizedBox(width: 10.w),
         Expanded(
-          child: Text(
-            text,
-            style: AppTextStyles.regular.copyWith(
-              color: context.textTertiaryColor,
-              fontSize: 12.sp,
-            ),
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                label,
+                style: AppTextStyles.regular.copyWith(
+                  color: context.textTertiaryColor,
+                  fontSize: 10.sp,
+                  height: 1.2,
+                ),
+              ),
+              SizedBox(height: 1.h),
+              Text(
+                value,
+                style: AppTextStyles.semiBold.copyWith(
+                  color: context.textColor,
+                  fontSize: 12.sp,
+                  height: 1.3,
+                ),
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+              ),
+            ],
           ),
         ),
       ],

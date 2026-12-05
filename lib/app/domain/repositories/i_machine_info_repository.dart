@@ -14,4 +14,9 @@ abstract class IMachineInfoRepository {
     String spName = 'spMachineInformation',
     CancelToken? cancelToken,
   });
+
+  Future<MachineEntity?> getMachineDetail({
+    required int machineId,
+    required String userID,
+  });
 }

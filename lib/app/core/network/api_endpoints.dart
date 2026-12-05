@@ -11,6 +11,7 @@ class ApiEndpoints {
   
   // Stored Procedure APIs
   static const String crudBySp = 'api/MasterData/CrudBySp';
+  static const String crudSubmit = 'api/MasterData/Crud/Submit';
   static const String paginatedDataBySp = 'api/MasterData/CrudBySp/PaginatedDataBySp';
 
   // Legacy/Default Boilerplate Paths (Retained if needed)

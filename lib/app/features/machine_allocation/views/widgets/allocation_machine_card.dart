@@ -12,7 +12,6 @@ import '../../controllers/machine_allocation_controller.dart';
 import 'allocation_card_compact_spec_widget.dart';
 import 'allocation_card_expanded_form_widget.dart';
 import 'allocation_card_header_widget.dart';
-import 'allocation_card_info_row_widget.dart';
 
 /// Machine allocation card shown in [BulkAllocationView] list.
 class AllocationMachineCard extends StatelessWidget {
@@ -88,60 +87,37 @@ class AllocationMachineCard extends StatelessWidget {
                             ),
                           ),
                           Padding(
-                            padding:
-                                EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 12.h),
-                            child: Column(
+                            padding: EdgeInsets.fromLTRB(16.w, 10.h, 16.w, 10.h),
+                            child: Row(
                               children: [
-                                AllocationCardInfoRow(
-                                  icon: Icons.business_rounded,
-                                  iconColor: AppColors.primary,
-                                  label: 'Company',
-                                  value: allocation.companyName,
+                                Expanded(
+                                  child: AllocationCardCompactSpec(
+                                    icon: Icons.qr_code_2_rounded,
+                                    label: 'Serial',
+                                    value: allocation.machineSerialId,
+                                  ),
                                 ),
-                                SizedBox(height: 10.h),
-                                Row(
-                                  children: [
-                                    Expanded(
-                                      child: AllocationCardCompactSpec(
-                                        icon: Icons.precision_manufacturing_outlined,
-                                        label: 'Type',
-                                        value: allocation.machineTypeName,
-                                      ),
-                                    ),
-                                    SizedBox(width: 8.w),
-                                    Expanded(
-                                      child: AllocationCardCompactSpec(
-                                        icon: Icons.category_outlined,
-                                        label: 'Category',
-                                        value: allocation.machineCategoryName,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                                SizedBox(height: 10.h),
-                                Row(
-                                  children: [
-                                    Expanded(
-                                      child: AllocationCardCompactSpec(
-                                        icon: Icons.qr_code_2_rounded,
-                                        label: 'Serial',
-                                        value: allocation.machineSerialId,
-                                      ),
-                                    ),
-                                    SizedBox(width: 8.w),
-                                    Expanded(
-                                      child: AllocationCardCompactSpec(
-                                        icon: Icons.calendar_today_rounded,
-                                        label: 'Previous Allocation Date',
-                                        value: DateFormat('dd MMM, yyyy').format(
-                                          allocation.allocationDate.value,
-                                        ),
-                                      ),
-                                    ),
-                                  ],
+                                SizedBox(width: 8.w),
+                                Expanded(
+                                  child: AllocationCardCompactSpec(
+                                    icon: Icons.calendar_today_rounded,
+                                    label: 'Prev. Allocation date',
+                                    value: () {
+                                      final raw = allocation.originalAllocationDateStr.trim();
+                                      if (raw.isEmpty) return 'Not Set';
+                                      final parsed = DateTime.tryParse(raw);
+                                      return parsed != null
+                                          ? DateFormat('dd MMM, yyyy').format(parsed)
+                                          : 'Not Set';
+                                    }(),
+                                  ),
                                 ),
                               ],
                             ),
+                          ),
+                          Padding(
+                            padding: EdgeInsets.fromLTRB(16.w, 0, 16.w, 12.h),
+                            child: _CurrentLocationRow(allocation: allocation),
                           ),
                         ],
                       ),
@@ -182,3 +158,76 @@ class AllocationMachineCard extends StatelessWidget {
     });
   }
 }
+
+// ── Current location row ──────────────────────────────────────────────────────
+
+class _CurrentLocationRow extends StatelessWidget {
+  const _CurrentLocationRow({required this.allocation});
+
+  final ScannedMachineAllocation allocation;
+
+  @override
+  Widget build(BuildContext context) {
+    final hasLocation = allocation.originalLocationName.trim().isNotEmpty;
+    final locationText = hasLocation
+        ? allocation.originalLocationName.trim()
+        : 'Not Allocated';
+
+    return Container(
+      width: double.infinity,
+      padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 8.h),
+      decoration: BoxDecoration(
+        color: hasLocation
+            ? AppColors.primary.withValues(alpha: 0.07)
+            : context.textTertiaryColor.withValues(alpha: 0.07),
+        borderRadius: BorderRadius.circular(10.r),
+        border: Border.all(
+          color: hasLocation
+              ? AppColors.primary.withValues(alpha: 0.18)
+              : context.borderColor.withValues(alpha: 0.2),
+        ),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(
+                hasLocation
+                    ? Icons.location_on_rounded
+                    : Icons.location_off_rounded,
+                size: 13.sp,
+                color: hasLocation
+                    ? AppColors.primary
+                    : context.textTertiaryColor,
+              ),
+              SizedBox(width: 5.w),
+              Text(
+                'Current Allocation',
+                style: AppTextStyles.regular.copyWith(
+                  color: context.textTertiaryColor,
+                  fontSize: 10.sp,
+                  decoration: TextDecoration.none,
+                ),
+              ),
+            ],
+          ),
+          SizedBox(height: 3.h),
+          Text(
+            locationText,
+            style: AppTextStyles.semiBold.copyWith(
+              color: hasLocation
+                  ? AppColors.primary
+                  : context.textTertiaryColor,
+              fontSize: 13.sp,
+              decoration: TextDecoration.none,
+            ),
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
